@@ -1,0 +1,79 @@
+/* CSS DOS NOTICES */
+.notice-null{
+    width: 300px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    background-color: #a30d19;
+    border-color: #ff0000;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #ffffff;
+    justify-content: center;
+    border-radius: 15px;
+    
+}
+.icon {
+ justify-content: center;
+ align-items: center;
+     margin-left: 5px;
+    font-size: 50px;
+    text-align: center;
+    margin: 10px;
+}
+.title-null{
+    margin-left: 5px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.text-null{
+    margin-left: 5px;
+    font-size: 100%;
+    text-align: center;
+}
+
+/* CSS DOS NOTICES */
+
+/* Classe base com tudo o que se repete em todos os cards */
+.notice-base {
+    width: auto; /* Ajustado para não estourar a tela com as margens */
+    margin: 20px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    justify-content: center;
+    border-radius: 15px;
+    color: #ffffff; /* Garante que o texto fique branco e legível em todos */
+}
+
+/* Títulos e Textos padronizados */
+.title-notice {
+    margin-left: 40px;
+    font-size: 48px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.text-notice {
+    margin-left: 40px;
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+/* Cores específicas para cada tipo de ação */
+
+/* Cadastrar - Verde (Sucesso) */
+.notice-cadastrar {
+    background-color: #2ecc71;
+}
+
+/* Alterar - Azul (Informação/Atualização) */
+.notice-alterar {
+    background-color: #3498db;
+}
+
+/* Deletar - Vermelho (Aviso/Remoção) */
+.notice-deletar {
+    background-color: #fd3142;
+}

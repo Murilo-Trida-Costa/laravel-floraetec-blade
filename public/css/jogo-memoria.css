@@ -1,0 +1,280 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #81c784 0%, transparent 40%),
+        radial-gradient(circle at bottom right, #4caf50 0%, transparent 40%),
+        linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    display: flex;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+.container-jogo {
+    width: 100%;
+    max-width: 1100px;
+    text-align: center;
+}
+
+h1 {
+    color: #1b5e20;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* =========================
+   SELEÇÃO DE NÍVEL
+========================= */
+
+.tela-niveis h2 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+.botoes-nivel {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-nivel {
+    background: linear-gradient(135deg, #43a047, #2e7d32);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .25s ease;
+    box-shadow: 0 8px 20px rgba(46,125,50,.25);
+}
+
+.btn-nivel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(46,125,50,.35);
+}
+
+/* =========================
+   PAINEL
+========================= */
+
+.escondido {
+    display: none !important;
+}
+
+.info-jogo {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,.5);
+
+    padding: 15px 20px;
+    border-radius: 18px;
+
+    margin-bottom: 25px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.btn-reiniciar,
+.btn-trocar-nivel {
+    border: none;
+    background: linear-gradient(135deg, #66bb6a, #388e3c);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.btn-reiniciar:hover,
+.btn-trocar-nivel:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+/* =========================
+   TABULEIRO
+========================= */
+
+.tabuleiro {
+    display: grid;
+    gap: 18px;
+    justify-content: center;
+}
+
+/* =========================
+   CARTAS
+========================= */
+
+.carta {
+    width: 120px;
+    height: 150px;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.carta-interna {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform .55s ease;
+    transform-style: preserve-3d;
+}
+
+.carta:hover {
+    transform: translateY(-5px);
+}
+
+.carta.virada .carta-interna {
+    transform: rotateY(180deg);
+}
+
+.carta-frente,
+.carta-verso {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    backface-visibility: hidden;
+
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.15),
+        0 4px 10px rgba(0,0,0,.08);
+}
+
+/* Verso */
+
+.carta-verso {
+    background:
+        linear-gradient(135deg, #2e7d32, #66bb6a);
+
+    color: white;
+    font-size: 42px;
+}
+
+/* Frente */
+
+.carta-frente {
+    background: white;
+    transform: rotateY(180deg);
+    padding: 10px;
+}
+
+.carta-frente img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Carta de nome */
+
+.carta-frente.tipo-nome {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1b5e20;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Par encontrado */
+
+.carta.correta .carta-frente {
+    border: 3px solid #4caf50;
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #e8f5e9
+    );
+}
+
+.carta.correta {
+    animation: encontrouPar .45s ease;
+}
+
+@keyframes encontrouPar {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.12);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* =========================
+   VITÓRIA
+========================= */
+
+.mensagem-vitoria {
+    margin-top: 25px;
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #81c784,
+        #43a047
+    );
+
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+
+    box-shadow: 0 15px 30px rgba(67,160,71,.35);
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width: 768px) {
+
+    .carta {
+        width: 90px;
+        height: 115px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .carta {
+        width: 75px;
+        height: 95px;
+    }
+
+    .carta-verso {
+        font-size: 28px;
+    }
+
+    .carta-frente.tipo-nome {
+        font-size: 10px;
+    }
+}

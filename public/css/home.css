@@ -1,0 +1,209 @@
+.card {
+    width: 380px; /* Aumentado ligeiramente para caber mais dados */
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Badge de Extinção no topo do card */
+.card-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #e63946;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.imagem-card {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.title-card {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1b4332;
+    margin: 0 0 4px 0;
+    font-size: 1.5rem;
+}
+
+.especie-card {
+    margin: 0 0 12px 0;
+    color: #52b788;
+    font-size: 0.95rem;
+}
+
+/* Tags de classificação */
+.taxonomia-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.taxonomia-tag {
+    background-color: #f0f7f4;
+    color: #2d6a4f;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.divisor {
+    border: 0;
+    border-top: 1px solid #edf2f4;
+    margin: 12px 0;
+}
+
+/* Grid para organizar Origem, Habitat, etc. */
+.detalhes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #4a5568;
+}
+
+.detalhes-grid p {
+    margin: 0;
+    line-height: 1.3;
+}
+
+.texto-secundario {
+    font-size: 0.85rem;
+    color: #4a5568;
+    margin: 0 0 10px 0;
+}
+
+/* Caixa de destaque para curiosidades */
+.curiosidade-box {
+    background-color: #fefae0;
+    border-left: 4px solid #dda15e;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #606c38;
+    margin-top: auto; /* Empurra para o final antes do botão */
+    margin-bottom: 15px;
+}
+
+/* Botão de Ação */
+.button-card {
+    display: block;
+    padding: 11px;
+    background-color: #2d6a4f;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.button-card:hover {
+    background-color: #1b4332;
+}
+
+/* Container dos Cards */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    padding: 40px 20px;
+    background-color: #f8f9fa;
+}
+
+/* CSS da barra de pesquisa */
+/* Container principal */
+.search-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Classe do formulário */
+.search-form {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    border: 2px solid #2e7d32;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Efeito de foco no formulário */
+.search-form:focus-within {
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.25);
+}
+
+/* Classe do campo de texto (Input) */
+.search-input {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #000000;
+    background-color: #ffffff;
+}
+
+/* Customização do placeholder */
+.search-input::placeholder {
+    color: #a5d6a7;
+}
+
+/* Classe do botão */
+.search-button {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: none;
+    padding: 0 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Efeito Hover no botão */
+.search-button:hover {
+    background-color: #1b5e20;
+}
+
+/* Efeito de clique no botão */
+.search-button:active {
+    transform: scale(0.98);
+}
+.search-input::placeholder {
+  color: #125216;  /* verde */
+  opacity: 1;      /* importante em alguns browsers */
+}
+

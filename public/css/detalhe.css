@@ -1,0 +1,257 @@
+/* ================================
+   DESIGN SYSTEM MODERNO
+   ================================ */
+
+   :root {
+    --primary: #2e7d32;
+    --primary-dark: #1b5e20;
+    --accent: #81c784;
+  
+    --danger: #d32f2f;
+    --warning: #f9a825;
+    --info: #1976d2;
+  
+    --bg: #f4f7f5;
+    --surface: rgba(255, 255, 255, 0.9);
+  
+    --text: #1f2937;
+    --muted: #6b7280;
+  
+    --radius: 18px;
+    --radius-sm: 12px;
+  
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* ================================
+     BASE
+     ================================ */
+  
+  body {
+    background: linear-gradient(180deg, #f4f7f5, #eef2ee);
+  }
+  
+  .container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  
+  /* ================================
+     HEADER MODERNO
+     ================================ */
+  
+  .planta-header {
+    display: flex;
+    gap: 40px;
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  
+  .planta-imagem {
+    position: relative;
+    flex: 0 0 350px;
+  }
+  
+  .planta-imagem img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    transition: transform 0.3s ease;
+  }
+  
+  .planta-imagem img:hover {
+    transform: scale(1.02);
+  }
+  
+  /* Badge moderno */
+  .badge-perigo {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--danger);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  
+  /* ================================
+     TEXTOS
+     ================================ */
+  
+  .planta-titulo-dados {
+    flex: 1;
+  }
+  
+  .planta-titulo-dados h1 {
+    margin: 0 0 5px 0;
+    color: var(--primary);
+    font-size: 2.6rem;
+    font-weight: 800;
+  }
+  
+  .especie-nome {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+  }
+  
+  /* ================================
+     TAXONOMIA
+     ================================ */
+  
+  .taxonomia-box {
+    background: #f0fdf4;
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    border-left: 5px solid var(--primary);
+  }
+  
+  .taxonomia-box h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--primary);
+    font-size: 1.1rem;
+  }
+  
+  .taxonomia-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .taxonomia-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  
+  /* ================================
+     GRID DE CARDS
+     ================================ */
+  
+  .planta-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+  
+  .card-info,
+  .card-info-duplo {
+    background: #fff;
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+  }
+  
+  .card-info:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+  
+  .card-info h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+  }
+  
+  /* card duplo */
+  .card-info-duplo {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 40px;
+  }
+  
+  /* ================================
+     CORES UTILITÁRIAS
+     ================================ */
+  
+  .texto-sucesso { color: var(--primary); }
+  .texto-perigo { color: var(--danger); }
+  .texto-secundario { color: var(--muted); font-size: 0.95rem; }
+  
+  /* ================================
+     CURISOSIDADE (FOOTER)
+     ================================ */
+  
+  .planta-curiosidade {
+    background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+    padding: 25px;
+    border-radius: var(--radius);
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid #facc15;
+  }
+  
+  /* ================================
+     BOTÕES
+     ================================ */
+  
+  .div-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+  
+  .div-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    transition: all 0.25s ease;
+  }
+  
+  .div-buttons button:hover {
+    transform: translateY(-2px);
+  }
+  
+  /* delete */
+  .div-buttons form:nth-child(1) button {
+    background: var(--danger);
+  }
+  
+  /* edit */
+  .div-buttons form:nth-child(2) button {
+    background: var(--info);
+  }
+  
+  /* ================================
+     RESPONSIVO
+     ================================ */
+  
+  @media (max-width: 768px) {
+    .planta-header {
+      flex-direction: column;
+      gap: 20px;
+    }
+  
+    .card-info-duplo {
+      flex-direction: column;
+    }
+  
+    .div-buttons {
+      flex-direction: column;
+    }
+  
+    .div-buttons button {
+      width: 100%;
+    }
+  }
